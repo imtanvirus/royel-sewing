@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Sewing (BD) Ltd. — RMG & Home Textile</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green: #1a3a2a;
+    --green-mid: #254d38;
+    --green-light: #2e6347;
+    --green-muted: #3d7a57;
+    --gold: #b8975a;
+    --gold-light: #d4b07a;
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d8;
+    --white: #faf8f4;
+    --text-dark: #111a14;
+    --text-mid: #3a4a3e;
+    --text-muted: #6b7c6f;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 60px;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26,58,42,0.08);
+    transition: padding 0.3s;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 38px; height: 38px;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-mark svg { width: 20px; height: 20px; fill: var(--gold); }
+  .nav-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--green);
+    line-height: 1.1;
+  }
+  .nav-logo-text span { display: block; font-size: 9px; font-family: 'DM Sans', sans-serif; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+
+  .nav-links { display: flex; align-items: center; gap: 38px; }
+  .nav-links a {
+    font-size: 12px; font-weight: 400; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-mid);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: var(--cream) !important;
+    padding: 10px 22px;
+    font-size: 11px !important; letter-spacing: 0.14em !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--green-light) !important; color: var(--cream) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 82px;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 60px;
+    position: relative;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; right: 0;
+    width: 1px; background: var(--cream-dark);
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 32px;
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .hero-tag::before {
+    content: ''; display: block; width: 28px; height: 1px; background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 84px);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--green);
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+  .hero-title em { font-style: italic; font-weight: 300; }
+
+  .hero-desc {
+    font-size: 14px; font-weight: 300; line-height: 1.8;
+    color: var(--text-muted); max-width: 380px;
+    margin-bottom: 48px;
+  }
+
+  .hero-actions { display: flex; align-items: center; gap: 24px; }
+  .btn-primary {
+    background: var(--green); color: var(--cream);
+    padding: 15px 34px;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; font-weight: 500;
+    transition: background 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--green); font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; text-decoration: none; font-weight: 500;
+    border-bottom: 1px solid var(--green); padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+  .btn-ghost:hover { opacity: 0.6; }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 64px;
+    padding-top: 40px; border-top: 1px solid var(--cream-dark);
+  }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300; color: var(--green); line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 6px; font-weight: 400;
+  }
+
+  .hero-right {
+    background: var(--green);
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+
+  .hero-fabric-bg {
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 40px);
+  }
+
+  .hero-right-content {
+    position: relative; z-index: 2;
+    padding: 60px;
+    width: 100%;
+  }
+
+  .hero-img-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  .hero-img-card-label {
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .hero-img-card-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; color: var(--cream); font-weight: 300;
+  }
+
+  .hero-badge {
+    position: absolute; top: 60px; right: 60px;
+    width: 110px; height: 110px;
+    border: 1px solid rgba(184,151,90,0.4);
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .hero-badge-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; color: var(--gold); font-weight: 300; line-height: 1;
+  }
+  .hero-badge-sub {
+    font-size: 8px; letter-spacing: 0.15em; color: rgba(184,151,90,0.7);
+    text-transform: uppercase; margin-top: 4px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 560px;
+  }
+
+  .about-visual {
+    background: var(--cream);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .about-visual-inner {
+    width: 260px; height: 340px;
+    border: 1px solid rgba(26,58,42,0.12);
+    position: relative;
+  }
+  .about-visual-inner::before {
+    content: ''; position: absolute; top: -12px; left: -12px; right: 12px; bottom: 12px;
+    border: 1px solid rgba(26,58,42,0.06);
+  }
+  .about-visual-bg {
+    position: absolute; inset: 0;
+    background: var(--green);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px;
+  }
+  .about-visual-bg svg { width: 52px; height: 52px; fill: none; stroke: var(--gold); stroke-width: 1.2; opacity: 0.6; }
+  .about-visual-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; color: rgba(245,240,232,0.5);
+    letter-spacing: 0.15em; text-transform: uppercase;
+  }
+
+  .about-text {
+    padding: 80px 70px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 24px;
+  }
+  .section-tag::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 52px); font-weight: 300;
+    line-height: 1.12; color: var(--green); margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; }
+
+  .section-body {
+    font-size: 14px; line-height: 1.85; color: var(--text-muted);
+    font-weight: 300; margin-bottom: 32px;
+  }
+
+  .about-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .about-list li {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 13px; color: var(--text-mid);
+  }
+  .about-list li::before {
+    content: ''; display: block; width: 5px; height: 5px;
+    background: var(--gold); flex-shrink: 0;
+  }
+
+  /* ── PRODUCTS ── */
+  .products {
+    background: var(--green);
+    padding: 100px 60px;
+    position: relative; overflow: hidden;
+  }
+  .products::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 28px);
+  }
+
+  .products-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 64px; position: relative;
+  }
+  .products-header .section-title { color: var(--cream); margin-bottom: 0; }
+  .products-header .section-tag { color: var(--gold-light); }
+  .products-header .section-tag::before { background: var(--gold-light); }
+
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    position: relative;
+  }
+
+  .product-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 40px 36px;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .product-card:hover { background: rgba(255,255,255,0.09); }
+
+  .product-icon {
+    width: 44px; height: 44px; margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(184,151,90,0.3);
+  }
+  .product-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--gold); stroke-width: 1.2; }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; color: var(--cream); margin-bottom: 12px;
+  }
+  .product-desc {
+    font-size: 13px; line-height: 1.75; color: rgba(245,240,232,0.55); font-weight: 300;
+  }
+
+  /* ── CAPACITY ── */
+  .capacity {
+    padding: 100px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+
+  .capacity-numbers {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  }
+  .cap-num-box {
+    background: var(--cream); padding: 36px 32px;
+    border: 1px solid var(--cream-dark);
+    transition: border-color 0.2s;
+  }
+  .cap-num-box:hover { border-color: var(--green-muted); }
+  .cap-num-box .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; font-weight: 300; color: var(--green); line-height: 1;
+  }
+  .cap-num-box .unit {
+    font-size: 14px; font-weight: 300; color: var(--green-muted); margin-left: 2px;
+  }
+  .cap-num-box .label {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 10px;
+  }
+  .cap-num-box.accent { background: var(--green); border-color: var(--green); }
+  .cap-num-box.accent .num { color: var(--cream); }
+  .cap-num-box.accent .unit { color: rgba(245,240,232,0.6); }
+  .cap-num-box.accent .label { color: rgba(245,240,232,0.5); }
+
+  /* ── EPZ ── */
+  .epz {
+    background: var(--cream);
+    padding: 80px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 60px;
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .epz-left { max-width: 460px; }
+  .epz-tag {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .epz-tag::before { content: ''; width: 20px; height: 1px; background: var(--gold); display: block; }
+  .epz-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 300; color: var(--green); line-height: 1.15; margin-bottom: 18px;
+  }
+  .epz-body {
+    font-size: 13.5px; line-height: 1.85; color: var(--text-muted); font-weight: 300;
+  }
+
+  .epz-right {
+    flex-shrink: 0;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .epz-info-row {
+    display: flex; align-items: flex-start; gap: 20px;
+    padding: 22px 28px;
+    background: white;
+    border: 1px solid var(--cream-dark);
+    min-width: 280px;
+  }
+  .epz-info-icon {
+    width: 32px; height: 32px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--green);
+  }
+  .epz-info-icon svg { width: 15px; height: 15px; fill: none; stroke: var(--gold); stroke-width: 1.5; }
+  .epz-info-label { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+  .epz-info-val { font-size: 14px; color: var(--text-dark); font-weight: 400; }
+
+  /* ── SUSTAINABILITY ── */
+  .sustain {
+    padding: 100px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .sustain-pillars { display: flex; flex-direction: column; gap: 0; }
+  .pillar {
+    display: flex; gap: 24px; padding: 28px 0;
+    border-bottom: 1px solid var(--cream-dark);
+    align-items: flex-start;
+  }
+  .pillar:first-child { border-top: 1px solid var(--cream-dark); }
+  .pillar-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px; color: rgba(26,58,42,0.12); font-weight: 300;
+    line-height: 1; flex-shrink: 0; width: 44px;
+  }
+  .pillar-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--green); margin-bottom: 6px;
+  }
+  .pillar-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--green);
+    padding: 100px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    position: relative; overflow: hidden;
+  }
+  .contact::before {
+    content: 'RS';
+    position: absolute; right: -20px; bottom: -60px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 320px; font-weight: 300; color: rgba(255,255,255,0.03);
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  .contact-left .section-tag { color: var(--gold-light); }
+  .contact-left .section-tag::before { background: var(--gold-light); }
+  .contact-left .section-title { color: var(--cream); }
+  .contact-left .section-body { color: rgba(245,240,232,0.55); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; }
+  .form-group label {
+    font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(245,240,232,0.45);
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--cream);
+    padding: 13px 16px; font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none; transition: border-color 0.2s;
+    width: 100%; resize: none;
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(245,240,232,0.25); }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--green-mid); }
+  .form-group.full { grid-column: 1/-1; }
+  .form-submit {
+    background: var(--gold); color: var(--green);
+    padding: 15px 36px; border: none; cursor: pointer;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    font-weight: 500; font-family: 'DM Sans', sans-serif;
+    margin-top: 6px; align-self: flex-start;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    padding: 48px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; color: rgba(245,240,232,0.5); font-weight: 300;
+    letter-spacing: 0.06em;
+  }
+  .footer-copy {
+    font-size: 11px; color: rgba(245,240,232,0.3); letter-spacing: 0.06em;
+  }
+  .footer-links { display: flex; gap: 28px; }
+  .footer-links a {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(245,240,232,0.35); text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag    { animation: fadeUp 0.7s 0.1s both; }
+  .hero-title  { animation: fadeUp 0.7s 0.25s both; }
+  .hero-desc   { animation: fadeUp 0.7s 0.4s both; }
+  .hero-actions { animation: fadeUp 0.7s 0.5s both; }
+  .hero-stats  { animation: fadeUp 0.7s 0.6s both; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 24px; }
+    .about, .capacity, .sustain, .contact { grid-template-columns: 1fr; gap: 48px; }
+    .about-visual { display: none; }
+    .about-text { padding: 60px 24px; }
+    .products { padding: 80px 24px; }
+    .products-grid { grid-template-columns: 1fr; }
+    .capacity { padding: 80px 24px; }
+    .capacity-numbers { grid-template-columns: 1fr 1fr; }
+    .epz { flex-direction: column; padding: 60px 24px; }
+    .sustain { padding: 80px 24px; }
+    .contact { padding: 80px 24px; }
+    footer { padding: 36px 24px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2 L12 22 M2 12 L22 12 M5 5 L19 19 M19 5 L5 19" stroke="#b8975a" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>
+    <div class="nav-logo-text">
+      Royal Sewing
+      <span>BD Ltd.</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#capacity">Capacity</a>
+    <a href="#epz">EPZ</a>
+    <a href="#contact" class="nav-cta">Enquire</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Ishwardi EPZ, Bangladesh</div>
+    <h1 class="hero-title">Crafting <em>Textiles</em><br>for the World</h1>
+    <p class="hero-desc">Royal Sewing (BD) Ltd. is a premium garments and home textile manufacturer based in Ishwardi Export Processing Zone — delivering precision-made RMG products and home textile solutions to global markets.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Our Products</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">US$5.5M</div>
+        <div class="hero-stat-label">Total Investment</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">2.7M</div>
+        <div class="hero-stat-label">Units Annually</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">1,070+</div>
+        <div class="hero-stat-label">Employees</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-fabric-bg"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-main">Est.<br>2022</div>
+      <div class="hero-badge-sub">IEPZ</div>
+    </div>
+    <div class="hero-right-content">
+      <div class="hero-img-card">
+        <div class="hero-img-card-label">Category</div>
+        <div class="hero-img-card-val">RMG & Home Textile</div>
+      </div>
+      <div class="hero-img-card">
+        <div class="hero-img-card-label">Location</div>
+        <div class="hero-img-card-val">Ishwardi EPZ, Pabna</div>
+      </div>
+      <div class="hero-img-card">
+        <div class="hero-img-card-label">Authority</div>
+        <div class="hero-img-card-val">BEPZA Certified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-visual-inner">
+      <div class="about-visual-bg">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 6 L24 42 M6 24 L42 24"/><circle cx="24" cy="24" r="6"/></svg>
+        <div class="about-visual-text">Since 2022</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="section-tag">About Us</div>
+    <h2 class="section-title">A New Standard in<br><em>Bangladeshi Textiles</em></h2>
+    <p class="section-body">Royal Sewing (BD) Ltd. was established through a formal agreement with BEPZA in November 2022. We operate within Ishwardi Export Processing Zone — a strategic investment hub — producing high-quality garments and home textile products for international buyers.</p>
+    <p class="section-body">Under the leadership of Chairman Kabir Ahmed, we are committed to building a world-class manufacturing operation that upholds quality, compliance, and care for our 1,070-strong workforce.</p>
+    <ul class="about-list">
+      <li>BEPZA-registered export-oriented enterprise</li>
+      <li>Dedicated to international quality standards</li>
+      <li>Strong focus on worker welfare and development</li>
+      <li>Strategic location at Ishwardi EPZ, Pabna</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-tag">What We Make</div>
+      <h2 class="section-title">Our Product Range</h2>
+    </div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 7H4l2 13h12L20 7zM4 7l3-4h10l3 4"/><path d="M9 11v4M15 11v4"/></svg>
+      </div>
+      <div class="product-name">RMG Apparel</div>
+      <p class="product-desc">Ready-made garments crafted with precision — shirts, trousers, jackets and multi-category apparel manufactured for global export markets.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 3v18"/></svg>
+      </div>
+      <div class="product-name">Home Textile</div>
+      <p class="product-desc">Premium home textile fabrics and finished goods designed for comfort and durability — bedding sets, curtains, and decorative textiles.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="6"/><path d="M12 6 C8 8 8 16 12 18"/><path d="M12 6 C16 8 16 16 12 18"/></svg>
+      </div>
+      <div class="product-name">Pillows & Cushions</div>
+      <p class="product-desc">Filled pillow products and decorative cushions — manufactured in volume with consistent fill weight, cover quality, and finish for global retailers.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 5 L21 5 L21 19 Q12 22 3 19 Z"/><path d="M3 5 Q12 2 21 5"/></svg>
+      </div>
+      <div class="product-name">Blankets</div>
+      <p class="product-desc">Woven and knitted blankets produced with soft-touch materials — warm, lightweight, and finished to meet international export standards.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 12 C4 7 8 4 12 4 C16 4 20 7 20 12"/><path d="M4 12 C4 17 8 20 12 20 C16 20 20 17 20 12"/><path d="M4 12 L20 12"/></svg>
+      </div>
+      <div class="product-name">Specialty Items</div>
+      <p class="product-desc">Custom garment and textile categories made to buyer specifications — developed for private labels, retailers, and hospitality sector clients worldwide.</p>
+    </div>
+    <div class="product-card" style="background: rgba(184,151,90,0.08); border-color: rgba(184,151,90,0.2);">
+      <div class="product-icon" style="border-color: rgba(184,151,90,0.5);">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="product-name" style="color: var(--gold-light);">2.7 Million Units</div>
+      <p class="product-desc" style="color: rgba(212,176,122,0.6);">Annual production capacity across all product lines — scaling to meet international buyer demand from Ishwardi EPZ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CAPACITY -->
+<section class="capacity" id="capacity">
+  <div>
+    <div class="section-tag">Scale & Capacity</div>
+    <h2 class="section-title">Built for<br><em>Global Volume</em></h2>
+    <p class="section-body">With a US$ 5.5 million investment and state-of-the-art facilities within Ishwardi EPZ, Royal Sewing is equipped to handle large-volume orders with consistent quality and on-time delivery performance.</p>
+    <a href="#contact" class="btn-primary">Request Capacity Info</a>
+  </div>
+  <div class="capacity-numbers">
+    <div class="cap-num-box accent">
+      <div class="num">5.5<span class="unit">M USD</span></div>
+      <div class="label">Investment</div>
+    </div>
+    <div class="cap-num-box">
+      <div class="num">2.7<span class="unit">M pcs</span></div>
+      <div class="label">Annual Output</div>
+    </div>
+    <div class="cap-num-box">
+      <div class="num">1,070<span class="unit">+</span></div>
+      <div class="label">Employees</div>
+    </div>
+    <div class="cap-num-box">
+      <div class="num">2022<span class="unit"></span></div>
+      <div class="label">Established</div>
+    </div>
+  </div>
+</section>
+
+<!-- EPZ -->
+<section class="epz" id="epz">
+  <div class="epz-left">
+    <div class="epz-tag">Our Location</div>
+    <h2 class="epz-title">Ishwardi Export Processing Zone</h2>
+    <p class="epz-body">Strategically located in Pabna, Bangladesh, Ishwardi EPZ offers Royal Sewing direct access to export infrastructure, competitive incentives, and the regulatory support of BEPZA — ensuring seamless global trade operations.</p>
+  </div>
+  <div class="epz-right">
+    <div class="epz-info-row">
+      <div class="epz-info-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z"/></svg>
+      </div>
+      <div>
+        <div class="epz-info-label">Zone</div>
+        <div class="epz-info-val">Ishwardi EPZ, Pabna</div>
+      </div>
+    </div>
+    <div class="epz-info-row">
+      <div class="epz-info-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <div class="epz-info-label">Authority</div>
+        <div class="epz-info-val">BEPZA — Bangladesh</div>
+      </div>
+    </div>
+    <div class="epz-info-row">
+      <div class="epz-info-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div>
+        <div class="epz-info-label">Agreement Signed</div>
+        <div class="epz-info-val">November 15, 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section class="sustain">
+  <div>
+    <div class="section-tag">Our Commitment</div>
+    <h2 class="section-title">Responsible<br><em>Manufacturing</em></h2>
+    <p class="section-body">At Royal Sewing, we believe that growth and responsibility go hand in hand. Our operations are designed to create lasting value for our workers, our buyers, and the communities around us.</p>
+  </div>
+  <div class="sustain-pillars">
+    <div class="pillar">
+      <div class="pillar-num">01</div>
+      <div>
+        <div class="pillar-name">Worker Welfare</div>
+        <p class="pillar-desc">Employment for 1,070+ Bangladeshi nationals with fair wages, safe working conditions, and career development opportunities.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">02</div>
+      <div>
+        <div class="pillar-name">Quality Standards</div>
+        <p class="pillar-desc">Rigorous production quality checks at every stage, aligned with international buyer requirements and compliance frameworks.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-num">03</div>
+      <div>
+        <div class="pillar-name">Export Excellence</div>
+        <p class="pillar-desc">Operating under BEPZA's export framework to ensure seamless global shipment and regulatory compliance for all buyers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Partner<br><em>With Us</em></h2>
+    <p class="section-body">Whether you're a global buyer, sourcing agent, or potential partner — we'd love to hear from you. Our team is ready to discuss product requirements, MOQs, lead times, and custom orders.</p>
+    <div style="margin-top:32px; display:flex; flex-direction:column; gap:16px;">
+      <div style="font-size:12px; color:rgba(245,240,232,0.4); letter-spacing:0.08em;">Ishwardi Export Processing Zone<br>Pabna, Bangladesh</div>
+      <div style="font-size:12px; color:rgba(245,240,232,0.4); letter-spacing:0.08em;">info@royalsewing.com.bd</div>
+    </div>
+  </div>
+  <div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" placeholder="Organisation">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@company.com">
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <input type="text" placeholder="Country of origin">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Product Interest</label>
+        <select>
+          <option value="" disabled selected>Select category</option>
+          <option>RMG Apparel</option>
+          <option>Home Textile</option>
+          <option>Pillows & Cushions</option>
+          <option>Blankets</option>
+          <option>Custom / Specialty</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea rows="4" placeholder="Tell us about your requirements, MOQ, timeline..."></textarea>
+      </div>
+      <button class="form-submit">Send Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Royal Sewing (BD) Ltd.</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#epz">EPZ</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2024 Royal Sewing (BD) Ltd. All rights reserved.</div>
+</footer>
+
+<script>
+  // Smooth scroll offset for fixed nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const el = document.querySelector(id);
+      if (el) {
+        e.preventDefault();
+        window.scrollTo({ top: el.offsetTop - 82, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Scroll-reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.style.opacity = '1';
+        en.target.style.transform = 'translateY(0)';
+        obs.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.product-card, .cap-num-box, .epz-info-row, .pillar').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
